@@ -194,8 +194,8 @@ touch:
 
 > **Important limitation in v0.9.0: profiles are not exposed in the web
 > interface.** There is no dropdown for them anywhere in Settings. The only way
-> to use one is to hand-edit `config.yaml` in your `/config` directory and
-> restart the container.
+> to use one is to hand-edit `config.yaml` in your state directory and restart
+> Protectarr.
 
 To map a qBittorrent category to the software profile, add this to
 `config.yaml`:

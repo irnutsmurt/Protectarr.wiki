@@ -1,9 +1,24 @@
 # Installation
 
-Protectarr is distributed as a Docker image. This page covers getting the
-container running and verifying it started correctly. It does **not** cover
-connecting it to qBittorrent or your Arr applications - that is [Initial
-Setup](Initial-Setup), and you do it through the web interface afterwards.
+Protectarr runs two ways, and both are fully supported:
+
+- **As a Docker container.** The most common choice, and what this page covers.
+- **As a plain Python program**, with no Docker involved. See [Running Without
+  Docker](Running-Without-Docker).
+
+There is no feature difference between them. It is the same program, and every
+other page in this wiki applies to both.
+
+> **Consider the native install if qBittorrent already runs on the same machine
+> without Docker.** With no container boundary, the paths qBittorrent reports
+> are the paths Protectarr sees, so the optional [Content
+> Probe](Content-Probing-and-Private-Trackers) needs no path mapping - which is
+> otherwise the fiddliest part of setting Protectarr up.
+
+This page covers getting the container running and verifying it started
+correctly. It does **not** cover connecting it to qBittorrent or your Arr
+applications - that is [Initial Setup](Initial-Setup), and you do it through the
+web interface afterwards.
 
 ---
 
@@ -338,3 +353,11 @@ docker restart protectarr              # docker run
 
 Protectarr is installed but knows nothing about your setup. Continue to
 [Initial Setup](Initial-Setup).
+
+---
+
+## Not using Docker?
+
+Everything above has a native equivalent, including running it as a systemd
+service, choosing where state lives, and upgrading. See [Running Without
+Docker](Running-Without-Docker).

@@ -10,6 +10,13 @@ what to check, how to fix it, how to verify the fix.
 - The **System** page, which has the live log.
 - `docker logs protectarr`, for anything from before the interface came up.
 
+> **Commands on this page assume Docker.** If you installed Protectarr
+> natively, substitute `sudo journalctl -u protectarr` for `docker logs
+> protectarr`, drop the `docker exec protectarr` prefix from file commands, and
+> read `/config/` as your state directory. The [full
+> table](Running-Without-Docker#differences-from-the-docker-instructions) has
+> the rest.
+
 ---
 
 ## Protectarr sees my torrent but does nothing
@@ -324,13 +331,16 @@ wrong.
 
 ---
 
-## Docker permission problems
+## Permission problems
 
 **What you are seeing.** Protectarr will not start, exits immediately, or logs
 errors mentioning permission denied.
 
-**What it usually means.** Protectarr cannot write to `/config`, or cannot read
-the downloads directory.
+**What it usually means.** Protectarr cannot write to its state directory
+(`/config` under Docker), or cannot read the downloads directory.
+
+> **Running natively?** Skip to [the native section](#natively) below. The
+> causes are different, and more likely.
 
 **Some background if you are new to this.** Every file on Linux has an owner and
 a set of permissions controlling who may read or write it. A container runs as
@@ -389,6 +399,49 @@ Then confirm the service is healthy:
 ```bash
 curl http://localhost:8090/ping
 ```
+
+### Natively
+
+Permission problems are **more** likely in a native install than under Docker,
+because Protectarr runs as an unprivileged user rather than as root.
+
+**Check the service user can write the state directory:**
+
+```bash
+sudo -u protectarr touch /var/lib/protectarr/permission-test && \
+sudo -u protectarr rm /var/lib/protectarr/permission-test && echo "writable"
+```
+
+Replace `protectarr` with whatever `User=` is in your service file, and the path
+with your state directory.
+
+**If that fails**, give the service user ownership:
+
+```bash
+sudo chown -R protectarr: /var/lib/protectarr
+```
+
+**For the Content Probe**, the service user must be able to *read* qBittorrent's
+download directory, which is often owned by a different service user:
+
+```bash
+sudo -u protectarr ls -l /path/to/downloads
+```
+
+If that fails, add both users to a shared group and make the directory
+group-readable, or run Protectarr as a user that already has access. Read-only
+is all it needs. See [Running Without
+Docker](Running-Without-Docker#permissions-if-you-use-the-content-probe).
+
+**Check the service is not failing on startup:**
+
+```bash
+systemctl status protectarr
+sudo journalctl -u protectarr -n 50
+```
+
+A unit that will not start at all usually has a wrong `ExecStart` path or a
+`WorkingDirectory` that does not exist, both of which journalctl names directly.
 
 ---
 

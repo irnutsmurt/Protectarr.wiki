@@ -2,6 +2,7 @@
 
 - [What is Protectarr?](Home)
 - [Installation](Installation)
+- [Running Without Docker](Running-Without-Docker)
 - [Initial Setup](Initial-Setup)
 - [Category Scope and Exclusions](Category-Scope-and-Exclusions)
 - [Testing and Dry Run](Testing-and-Dry-Run)

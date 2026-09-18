@@ -43,12 +43,22 @@ Or look at the footer of any page in the interface, or the **System** page.
 > compose file. If you use the `latest` tag they can differ, and that difference
 > is sometimes the whole bug.
 
-### Docker image and tag
+### How you installed it, and which build
 
-From your compose file, or:
+Say whether you run Protectarr **in Docker** or **natively**. It changes which
+answers make sense.
+
+**Docker** - the image and tag, from your compose file or:
 
 ```bash
 docker inspect --format '{{.Config.Image}}' protectarr
+```
+
+**Native** - your Python version and which commit you are on:
+
+```bash
+python3 --version
+cd /opt/protectarr && git describe --tags --always
 ```
 
 ### qBittorrent version
@@ -110,10 +120,14 @@ Configuration](Settings-and-Configuration).
 ### Logs
 
 ```bash
-docker cp protectarr:/config/logs ./protectarr-logs
+docker cp protectarr:/config/logs ./protectarr-logs    # Docker
+cp -r /var/lib/protectarr/logs ./protectarr-logs       # native
 ```
 
-Or use the download links on the **System** page.
+Or use the download links on the **System** page, which work either way.
+
+For a native install, `sudo journalctl -u protectarr --since "1 hour ago"` is
+also useful, and catches anything from before logging was configured.
 
 **Turning on debug logging first** produces a much more useful log if you can
 reproduce the problem: **Settings > Administration > Logging**, set **Log
@@ -178,7 +192,8 @@ One sentence describing what went wrong.
 
 ### Environment
 - Protectarr version:            (from /ping)
-- Docker image/tag:
+- Installed via:                 Docker / native Python
+- Docker image/tag, or Python version + git tag:
 - qBittorrent version:
 - Arr application and version:
 - Host OS / platform:
@@ -225,6 +240,7 @@ If Protectarr let a fake through, that is valuable and worth reporting. Include:
 - Anything in `observations.jsonl` for it, if the probe was on:
   ```bash
   docker exec protectarr grep -i "part-of-the-release-name" /config/observations.jsonl
+  # native: grep -i "part-of-the-release-name" /var/lib/protectarr/observations.jsonl
   ```
 
 > **Please do not attach the payload itself**, and do not link to the torrent or

@@ -3,6 +3,11 @@
 Upgrading Protectarr means pulling a newer image and recreating the container.
 Your configuration and history survive, provided `/config` is on a volume.
 
+> **Running natively rather than in Docker?** Everything on this page applies -
+> especially the release-notes section immediately below, which is the part that
+> matters most. Only the commands differ: see [upgrading a native
+> install](Running-Without-Docker#upgrading-a-native-install).
+
 ---
 
 ## Before you upgrade: read the release notes

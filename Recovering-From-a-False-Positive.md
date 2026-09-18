@@ -84,10 +84,12 @@ reconstruct. Capture it now.
 Download the logs:
 
 ```bash
-docker cp protectarr:/config/logs ./protectarr-logs
+docker cp protectarr:/config/logs ./protectarr-logs    # Docker
+cp -r /var/lib/protectarr/logs ./protectarr-logs       # native
 ```
 
-Or use the interface: **System** page has log download links.
+Or use the interface: **System** page has log download links, which work either
+way.
 
 Copy the History entry too. The API will give you the raw record:
 

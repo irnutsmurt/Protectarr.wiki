@@ -439,7 +439,7 @@ behaves this way** - Arr and qBittorrent credentials are never displayed back.
 | Field | Default | Notes |
 |---|---|---|
 | **Log level** | `info` | `debug`, `info`, `warning`, `error`. Applies to the log file and the in-app log. |
-| **Console level** | `info` | What `docker logs` shows. Lets the file be verbose while the console stays readable. |
+| **Console level** | `info` | What `docker logs` shows, or `journalctl` on a native install. Lets the file be verbose while the console stays readable. |
 | **Timezone** | Blank (uses `TZ`) | IANA zone name. Applies to every timestamp Protectarr writes. |
 | **Log directory** | Blank (`/config/logs`) | Where log files are written. |
 | **Keep for** | 14 days | Files are rotated at midnight, gzipped, then deleted after this. |
@@ -456,7 +456,10 @@ a GitHub issue. This holds at every level.
 # Settings that only exist in the configuration file
 
 Some options have no interface control in v0.9.0. To use them, edit
-`/config/config.yaml` and **restart the container**.
+`config.yaml` in your state directory - `/config/config.yaml` under Docker,
+or wherever `PROTECTARR_CONFIG` points on a native install - and then **restart
+Protectarr** (`docker restart protectarr`, or `sudo systemctl restart
+protectarr`).
 
 ### Detection profiles
 

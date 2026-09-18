@@ -268,7 +268,8 @@ Stated plainly, so there is no room for misunderstanding:
 
 | If you want to | Read |
 |---|---|
-| Install Protectarr | [Installation](Installation) |
+| Install Protectarr with Docker | [Installation](Installation) |
+| Install it without Docker | [Running Without Docker](Running-Without-Docker) |
 | Connect it to qBittorrent and your Arrs | [Initial Setup](Initial-Setup) |
 | Make sure it only touches what it should | [Category Scope and Exclusions](Category-Scope-and-Exclusions) |
 | Safely decide whether to enable enforcement | [Testing and Dry Run](Testing-and-Dry-Run) |

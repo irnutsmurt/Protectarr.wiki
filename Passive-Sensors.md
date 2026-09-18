@@ -172,7 +172,8 @@ There is no page, no card and no API endpoint for observations in v0.9.0. The
 file is written and nothing else. To look at it:
 
 ```bash
-docker exec protectarr tail -n 5 /config/observations.jsonl
+docker exec protectarr tail -n 5 /config/observations.jsonl   # Docker
+tail -n 5 /var/lib/protectarr/observations.jsonl              # native
 ```
 
 Or, more readably, if you have `jq`:
@@ -181,6 +182,10 @@ Or, more readably, if you have `jq`:
 docker exec protectarr cat /config/observations.jsonl | jq -r \
   '[.at, .candidate, .state, (.format // .hint // "-")] | @tsv' | tail -20
 ```
+
+Natively, read the file directly with the same `jq` filter. Substitute your own
+state directory for `/var/lib/protectarr` throughout - see [Running Without
+Docker](Running-Without-Docker#choose-where-state-lives).
 
 ### What a record contains
 
@@ -227,7 +232,8 @@ Untyped Payload Classification runs as part of the Content Probe lane. The
 Content Probe is **off by default**.
 
 > **If you have not enabled the Content Probe, no classification happens and
-> `observations.jsonl` will not exist.**
+> `observations.jsonl` will not exist.** A missing file is the expected state on
+> a default installation, not a fault.
 
 To turn it on: **Settings > Detection & Remediation > Content Probe**. Read
 [Content Probing and Private Trackers](Content-Probing-and-Private-Trackers)
