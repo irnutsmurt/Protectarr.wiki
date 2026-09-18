@@ -243,7 +243,7 @@ indexer from the list, or turn the check off entirely. It is off by default.
 
 ### Do you genuinely need executables in a monitored category?
 
-Then you need a **profile**, which in v0.9.0 means hand-editing `config.yaml`.
+Then you need a **profile**, which in this release means hand-editing `config.yaml`.
 See [Settings and
 Configuration](Settings-and-Configuration#settings-that-only-exist-in-the-configuration-file).
 
@@ -257,7 +257,7 @@ Protectarr *would* do while you investigate.
 
 ## Is there a per-torrent bypass?
 
-**No. In v0.9.0 there is no way to mark an individual download as exempt.**
+**No. In this release there is no way to mark an individual download as exempt.**
 
 There is no bypass tag, no ignore button, and no allowlist of individual
 torrents. Do not go looking for one, and be sceptical of any guide that claims

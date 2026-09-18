@@ -5,7 +5,7 @@ the same thing. This page defines each one, so that you can tell "Protectarr
 deleted something" from "Protectarr noticed something" at a glance.
 
 **The short version:** Protectarr can report something interesting without
-taking any action, and in v0.9.0 there is an entire category of signal that is
+taking any action, and in this release there is an entire category of signal that is
 *incapable* of causing an action.
 
 ---
@@ -76,7 +76,7 @@ policy does not know about.
 
 > **An observation is evidence recorded by a Passive Sensor. It is not a
 > finding, it never becomes a finding, and it cannot cause remediation in
-> v0.9.0.**
+> this release.**
 
 Observations are a different category of thing entirely. They do not go through
 policy. They do not appear in History. They are written to a separate file so
@@ -84,12 +84,12 @@ they cannot even compete for storage with the enforcement record.
 
 ### Passive sensor result
 
-The v0.9.0 Passive Sensor is **Untyped Payload Classification**. Its results are
+The Passive Sensor is **Untyped Payload Classification**. Its results are
 observations, in the sense defined above.
 
 Here is the statement that matters most on this page:
 
-> **"Untyped payload classified as executable" in v0.9.0 is an observation from
+> **"Untyped payload classified as executable" in this release is an observation from
 > a Passive Sensor. It is useful evidence, but it does not mean Protectarr
 > attempted to delete the torrent. It means Protectarr looked at a file with no
 > recognisable extension, determined from its bytes that it is a program, and
@@ -196,6 +196,6 @@ Controls is a deliberate, manual step you take yourself.
 | A finding with decision `block`, Dry Run | No |
 | A finding with decision `warn` or `allow` | No |
 | An unrecognised finding type | No, judged `warn` |
-| An untyped payload classification, any result | **No, not in v0.9.0** |
+| An untyped payload classification, any result | **No, not in this release** |
 | A swarm observation | No |
 | An indexer association | No |

@@ -8,7 +8,7 @@ This page explains what it does, what it deliberately does not do, and the
 safety rules it follows. Read it before you install anything. Everything else in
 this wiki assumes you have read this page.
 
-**This documentation describes Protectarr v0.9.0.**
+**This documentation describes Protectarr v0.9.1.**
 
 ---
 
@@ -173,7 +173,7 @@ because only one of them can delete your downloads.
 An **Active Detector** produces a finding that goes into policy evaluation and
 can, if your configuration allows it, trigger automated remediation.
 
-In v0.9.0 the Active Detectors are the blocked-extension check, the lure
+In the current release the Active Detectors are the blocked-extension check, the lure
 filename check, the archive-with-no-media check, and the content probe's
 "does this file match the format its name claims" check. They are documented on
 the [Active Detectors](Active-Detectors) page.
@@ -185,14 +185,14 @@ trigger destructive remediation in the current release**. It is there so that
 you, and the project, can see what a signal would have said before anyone trusts
 it enough to act on it.
 
-In v0.9.0 there is one Passive Sensor: **Untyped Payload Classification**. It is
+In the current release there is one Passive Sensor: **Untyped Payload Classification**. It is
 documented on the [Passive Sensors](Passive-Sensors) page.
 
 This is worth stating bluntly, because it surprises people:
 
 > Even a classification of **"confirmed executable"** from the Untyped Payload
 > Classification sensor cannot cause Protectarr to delete or blocklist anything
-> in v0.9.0. It is recorded as an observation and nothing else happens.
+> in this release. It is recorded as an observation and nothing else happens.
 
 ### These are roles, not permanent properties
 
@@ -258,7 +258,7 @@ Stated plainly, so there is no room for misunderstanding:
   compromised. See [Understanding Alerts and
   Observations](Understanding-Alerts-and-Observations).
 - **It does not currently provide a per-torrent bypass.** There is no "ignore
-  this one download" button or tag in v0.9.0. If you need something kept outside
+  this one download" button or tag.  If you need something kept outside
   Protectarr's reach, that is a matter of scope configuration. See [Category
   Scope and Exclusions](Category-Scope-and-Exclusions).
 

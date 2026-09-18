@@ -96,11 +96,27 @@ above.
 software, Protectarr will see the installer, judge it exactly as it is designed
 to judge an executable inside a media download, and remove it.
 
-**Safety behaviour worth knowing:** if an Arr application's queue could not be
-read on a given pass, Protectarr will **not** delete an apparently-unowned
-download in this mode. It cannot tell "nothing owns this" apart from "the owner
-is temporarily down", so it does nothing. That is the ambiguity safety rule from
-the [home page](Home) doing its job.
+**Safety behaviour worth knowing.** Two rules stop this mode deleting
+something it should not, and both are cases of the ambiguity safety rule from
+the [home page](Home) doing its job:
+
+- **If an Arr application's queue could not be read on a given scan**,
+  Protectarr will not delete an apparently-unowned download. It cannot tell
+  "nothing owns this" apart from "the owner is temporarily down", so it does
+  nothing.
+- **If Protectarr's ownership record still names an Arr as the owner**, it will
+  not delete the download either, even when no queue named it on that scan.
+  This covers downloads you have paused, downloads whose Arr was briefly
+  unreachable, and downloads whose owning Arr you have removed from the
+  Applications page. They show as **Blocked** rather than being removed. See
+  [Ownership and Ambiguity Safety](Ownership-and-Ambiguity-Safety#owned).
+
+> **One gap worth knowing about.** A download that has only just appeared, that
+> no Arr has ever been seen claiming, is not covered by either rule, because
+> there is no ownership record to consult yet. An Arr publishes a grabbed
+> release to its queue a few seconds after handing it to qBittorrent, and a
+> scan landing inside that window sees a download nobody claims. If this
+> matters to you, the default `arr_tracked` mode is not affected.
 
 ---
 
@@ -192,7 +208,7 @@ touch:
 - The **`software` profile** treats an executable as expected and allows it,
   while still treating a lure note file as suspicious.
 
-> **Important limitation in v0.9.0: profiles are not exposed in the web
+> **Important limitation in this release: profiles are not exposed in the web
 > interface.** There is no dropdown for them anywhere in Settings. The only way
 > to use one is to hand-edit `config.yaml` in your state directory and restart
 > Protectarr.

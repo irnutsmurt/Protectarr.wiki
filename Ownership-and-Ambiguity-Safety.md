@@ -77,11 +77,43 @@ of scope. This is exactly how hand-added downloads are protected.
 
 ### Owned
 
-Exactly one Arr claims it right now. **This is the normal state** for everything
-your automation started.
+One Arr owns it. **This is the normal state** for everything your automation
+started.
 
 **What Protectarr does:** remediation is permitted, if the download is in scope
-and a finding is produced.
+and a finding is produced. It is handed back to the owning Arr, which
+blocklists the release and searches for a replacement.
+
+There are two ways a download can be Owned, and the difference matters:
+
+- **An Arr claimed it on this scan.** The ordinary case. Protectarr has the
+  Arr's queue entry in hand and can act through it immediately.
+- **An Arr owned it, and no queue named it on this scan.** The ownership record
+  still names the owner, but nothing confirmed it just now.
+
+The second happens more often than you might expect. A download you **paused**
+leaves its Arr's queue; so does one whose Arr was briefly unreachable; so does
+one whose Arr you removed from Protectarr's Applications page.
+
+> **Protectarr will not delete a download directly from qBittorrent while its
+> ownership record still names an Arr.** It shows as **Blocked** on Active
+> Downloads, saying "previously owned by Sonarr; ownership was not re-confirmed
+> this scan". It is not deleted, not blocklisted and not searched for.
+
+That refusal is not permanent. The moment an Arr's queue claims the download
+again, it goes back to being ordinary Owned and normal remediation resumes.
+
+**What to do about it:** usually nothing. A paused download you meant to pause
+is exactly where you left it. If you are seeing this for a download you expect
+Protectarr to handle, the question to ask is why its Arr is not listing it:
+check that the Arr is reachable on the Applications page, and that you have not
+removed the application that owns it.
+
+> **A note on removing an application.** If you delete an Arr from Protectarr's
+> configuration, the downloads it owned keep their ownership record, and
+> Protectarr will keep refusing to remove them. Nothing can confirm or deny
+> that ownership any more, so it does not guess. Removing those downloads is a
+> decision for you, in qBittorrent.
 
 ### Orphaned
 
@@ -225,7 +257,7 @@ of ownership:
 |---|---|
 | **Permitted** | In scope. If something is found here, Protectarr may act. **Not a verdict on the download.** |
 | **Waiting** | An orphan that has not been absent long enough yet. |
-| **Blocked** | An ownership conflict. Needs a human. |
+| **Blocked** | Ownership says do not act. Either two Arrs claim it, or its record still names an owner that no queue confirmed this scan. The row itself says which. |
 | **Not covered** | Your safety mode does not extend to this download. |
 
 Most of a healthy library sits at **Permitted** forever and is never touched.

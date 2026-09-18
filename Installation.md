@@ -40,7 +40,7 @@ Protectarr. It only reads from them until you explicitly turn enforcement on.
 ## The image
 
 ```
-ghcr.io/irnutsmurt/protectarr:0.9.0
+ghcr.io/irnutsmurt/protectarr:0.9.1
 ```
 
 The image is published to the GitHub Container Registry. Three tags are
@@ -48,11 +48,11 @@ available:
 
 | Tag | What it means |
 |---|---|
-| `0.9.0` | This exact version. It will never change. |
+| `0.9.1` | This exact version. It will never change. |
 | `0.9` | The newest `0.9.x` release. Moves when a patch release is published. |
 | `latest` | The newest release of any version. Moves on every release. |
 
-**Recommendation: pin to a specific version like `0.9.0`.** Protectarr can
+**Recommendation: pin to a specific version like `0.9.1`.** Protectarr can
 delete downloads. Knowing exactly which version is running, and choosing when
 that changes, is worth the small inconvenience of editing a tag when you
 upgrade. `latest` means a `docker compose pull` can change Protectarr's
@@ -71,7 +71,7 @@ Create a directory for Protectarr, and inside it create `docker-compose.yml`:
 ```yaml
 services:
   protectarr:
-    image: ghcr.io/irnutsmurt/protectarr:0.9.0
+    image: ghcr.io/irnutsmurt/protectarr:0.9.1
     container_name: protectarr
     restart: unless-stopped
     ports:
@@ -172,7 +172,7 @@ docker run -d \
   -p 8090:8090 \
   -v /srv/protectarr/config:/config \
   -e TZ=America/Los_Angeles \
-  ghcr.io/irnutsmurt/protectarr:0.9.0
+  ghcr.io/irnutsmurt/protectarr:0.9.1
 ```
 
 The flags map one-to-one onto the Compose keys explained above: `-d` detached,
@@ -299,7 +299,7 @@ curl http://localhost:8090/ping
 Expected response:
 
 ```json
-{"app":"Protectarr","status":"ok","version":"0.9.0"}
+{"app":"Protectarr","status":"ok","version":"0.9.1"}
 ```
 
 This confirms the web interface is up *and* tells you which version is actually

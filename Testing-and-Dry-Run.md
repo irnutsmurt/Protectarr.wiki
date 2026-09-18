@@ -229,7 +229,7 @@ Two things to know before you flip the switch:
 
 Worth restating, because it is the most common misunderstanding:
 
-> **The Untyped Payload Classification sensor is observational in v0.9.0 and
+> **The Untyped Payload Classification sensor is observational in this release and
 > cannot delete anything, even in Live mode.** If you see an observation saying
 > a file was classified as a confirmed executable, Protectarr did not act on it
 > and will not. See [Passive Sensors](Passive-Sensors).

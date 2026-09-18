@@ -250,7 +250,7 @@ a category is not an indexer.
 
 - **Current downloads.** That is [Active Downloads](Initial-Setup#4-verify-protectarr-can-see-your-downloads).
 - **Passive Sensor observations.** Untyped Payload Classification results are
-  written to a file and are not surfaced in the interface at all in v0.9.0. See
+  written to a file and are not surfaced in the interface at all in this release. See
   [Passive Sensors](Passive-Sensors).
 - **Anything older than seven days.** The findings and indexer cards use a
   seven-day window. History holds far more.

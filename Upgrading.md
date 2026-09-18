@@ -29,7 +29,7 @@ A **Passive Sensor** collects evidence but cannot trigger destructive
 remediation. An **Active Detector** produces findings that can. **These are
 roles in a given release, not permanent properties of a signal.**
 
-In v0.9.0, **Untyped Payload Classification** is a Passive Sensor. It classifies
+In the current release, **Untyped Payload Classification** is a Passive Sensor. It classifies
 files with no recognisable extension and does nothing with the answer.
 
 If a future release promotes it to an Active Detector, then after that upgrade
@@ -61,7 +61,7 @@ about. Your configuration will not have changed. Its effect will have.
 Edit `docker-compose.yml` and change the tag:
 
 ```yaml
-    image: ghcr.io/irnutsmurt/protectarr:0.9.0
+    image: ghcr.io/irnutsmurt/protectarr:0.9.1
 ```
 
 Then, from the directory containing that file:
@@ -90,7 +90,7 @@ survives.
 ### docker run
 
 ```bash
-docker pull ghcr.io/irnutsmurt/protectarr:0.9.0
+docker pull ghcr.io/irnutsmurt/protectarr:0.9.1
 docker stop protectarr
 docker rm protectarr
 docker run -d \
@@ -99,7 +99,7 @@ docker run -d \
   -p 8090:8090 \
   -v /srv/protectarr/config:/config \
   -e TZ=America/Los_Angeles \
-  ghcr.io/irnutsmurt/protectarr:0.9.0
+  ghcr.io/irnutsmurt/protectarr:0.9.1
 ```
 
 `docker rm` removes the **container**, not your data. The `-v` volume is a host

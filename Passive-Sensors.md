@@ -3,13 +3,13 @@
 A **Passive Sensor** collects security-relevant evidence **without being able to
 cause destructive remediation.**
 
-In v0.9.0 there is exactly one: **Untyped Payload Classification**.
+In this release there is exactly one: **Untyped Payload Classification**.
 
 ---
 
 ## The statement this whole page exists to make
 
-> **In v0.9.0 these classifications are observational only. They do not create
+> **In this release these classifications are observational only. They do not create
 > enforcement findings and cannot cause Protectarr to delete or blocklist a
 > release.**
 
@@ -129,7 +129,7 @@ allowed to act on a new classifier, that classifier has to be shown to select
 and classify accurately **against real downloads on real systems** - not against
 test fixtures written by the same person who wrote the classifier.
 
-So v0.9.0 ships the sensor, records what it says, and acts on none of it. The
+So This release ships the sensor, records what it says, and acts on none of it. The
 field data arrives **before** the enforcement decision rather than after it.
 
 Enforcement is a separate decision for a future release. If it is made, it will
@@ -168,7 +168,7 @@ into the record of what Protectarr did to your downloads.
 
 ### Nothing in the interface reads it
 
-There is no page, no card and no API endpoint for observations in v0.9.0. The
+There is no page, no card and no API endpoint for observations in this release. The
 file is written and nothing else. To look at it:
 
 ```bash
@@ -242,7 +242,7 @@ implications.
 
 ---
 
-## Known limitations in v0.9.0
+## Known limitations
 
 Stated plainly, because incomplete data is easy to misread as complete data.
 **None of these affects the classifier's verdict or causes any remediation.**
@@ -268,14 +268,14 @@ They affect only how complete the collected evidence is.
 4. **There is no interface for the data.** As above.
 
 5. **Nothing consumes the observations.** They are collected for the enforcement
-   decision, and nothing in v0.9.0 reads them back.
+   decision, and nothing in this release reads them back.
 
 ---
 
 ## Frequently asked
 
 **Can I turn on enforcement for this sensor?**
-No. There is no setting. It is not implemented in v0.9.0.
+No. There is no setting. It is not implemented in this release.
 
 **It classified a file as a confirmed executable. Is my system at risk?**
 Protectarr did not remove it, so the file is still there. Whether it is a threat

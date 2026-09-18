@@ -16,7 +16,7 @@ one of the entries there, particularly:
 
 - Protectarr saw something and did nothing (usually Dry Run, scope, or a Passive
   Sensor).
-- An observation said "executable" and nothing happened (correct in v0.9.0).
+- An observation said "executable" and nothing happened (correct in this release).
 - A probe that cannot read files (a path mapping problem).
 
 **If you are reporting a false positive**, read [Recovering From a False
@@ -35,7 +35,7 @@ The single most useful fact. Get it from:
 curl http://localhost:8090/ping
 ```
 
-which returns `{"app":"Protectarr","status":"ok","version":"0.9.0"}`.
+which returns `{"app":"Protectarr","status":"ok","version":"0.9.1"}`.
 
 Or look at the footer of any page in the interface, or the **System** page.
 
@@ -249,7 +249,7 @@ If Protectarr let a fake through, that is valuable and worth reporting. Include:
 **One thing to check before reporting a miss:** was the file extensionless or
 otherwise unrecognisable? If so, Protectarr may well have classified it
 correctly and simply not acted, because Untyped Payload Classification is
-observational in v0.9.0. That is a known limitation of this release rather than
+observational in this release. That is a known limitation of this release rather than
 a missed detection. See [Passive Sensors](Passive-Sensors).
 
 ---

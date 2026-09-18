@@ -48,7 +48,7 @@ current distributions ship 3.11 or later.
 ```bash
 git clone https://github.com/irnutsmurt/protectarr.git
 cd protectarr
-git checkout v0.9.0
+git checkout v0.9.1
 python3 -m venv venv
 ./venv/bin/pip install -r requirements.txt
 ```
@@ -56,7 +56,7 @@ python3 -m venv venv
 **What each step does:**
 
 - **`git clone`** downloads the source.
-- **`git checkout v0.9.0`** pins you to a specific released version. Skip it and
+- **`git checkout v0.9.1`** pins you to a specific released version. Skip it and
   you get whatever is on the development branch, which may not be a release.
   Upgrading later means checking out a newer tag.
 - **`python3 -m venv venv`** creates a **virtual environment**: a private
@@ -142,7 +142,7 @@ Verify it is serving:
 curl http://localhost:8090/ping
 ```
 
-Expected: `{"app":"Protectarr","status":"ok","version":"0.9.0"}`
+Expected: `{"app":"Protectarr","status":"ok","version":"0.9.1"}`
 
 Then open `http://<your-server-address>:8090` in a browser and continue with
 [Initial Setup](Initial-Setup).
@@ -222,7 +222,7 @@ sudo systemctl enable --now protectarr
 
 ```bash
 systemctl status protectarr        # should say "active (running)"
-curl http://localhost:8090/ping    # should report version 0.9.0
+curl http://localhost:8090/ping    # should report version 0.9.1
 ```
 
 ### Reading the logs
@@ -279,7 +279,7 @@ curl http://localhost:8090/ping
 **To roll back**, check out the previous tag and restart:
 
 ```bash
-git checkout v0.9.0
+git checkout v0.9.1
 sudo systemctl restart protectarr
 ```
 

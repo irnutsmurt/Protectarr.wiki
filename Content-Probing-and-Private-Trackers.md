@@ -259,7 +259,7 @@ Detection & Remediation > Content Probe > Path Mapping**.
 > Content Probe is off, no classification happens and `observations.jsonl` is
 > never created.
 
-That sensor is observational in v0.9.0 and cannot cause remediation. See
+That sensor is observational in this release and cannot cause remediation. See
 [Passive Sensors](Passive-Sensors).
 
 The **enforcement-capable** half of the probe is the `content_type_mismatch`

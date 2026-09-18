@@ -44,7 +44,7 @@ Run** filter, not at the Dashboard.
 **Check.** Did you see the conclusion in the **log** or in `observations.jsonl`,
 rather than on the **History** page?
 
-**What it means.** Untyped Payload Classification is observational in v0.9.0. It
+**What it means.** Untyped Payload Classification is observational in this release. It
 **cannot** delete anything, even a file it classified as a confirmed executable,
 and even in Live mode. See [Passive Sensors](Passive-Sensors).
 
@@ -452,7 +452,7 @@ file was classified as `executable_format_confirmed`, and nothing happened.
 
 **What it means.**
 
-> **This is v0.9.0 behaving exactly as designed. Untyped Payload Classification
+> **This is Protectarr behaving exactly as designed. Untyped Payload Classification
 > is a Passive Sensor. It cannot create a finding, it cannot reach policy, and
 > it cannot cause remediation - in Dry Run or in Live.**
 

@@ -245,7 +245,7 @@ Trackers](Content-Probing-and-Private-Trackers), which explains what it does to
 your torrents and the private tracker implications. **Read that page before
 enabling it.**
 
-> **Enabling the Content Probe also enables the v0.9.0 Passive Sensor.** Untyped
+> **Enabling the Content Probe also enables the Passive Sensor.** Untyped
 > Payload Classification runs as part of the probe lane, so if the probe is off,
 > no observations are recorded at all. See [Passive Sensors](Passive-Sensors).
 
@@ -455,7 +455,7 @@ a GitHub issue. This holds at every level.
 
 # Settings that only exist in the configuration file
 
-Some options have no interface control in v0.9.0. To use them, edit
+Some options have no interface control in this release. To use them, edit
 `config.yaml` in your state directory - `/config/config.yaml` under Docker,
 or wherever `PROTECTARR_CONFIG` points on a native install - and then **restart
 Protectarr** (`docker restart protectarr`, or `sudo systemctl restart

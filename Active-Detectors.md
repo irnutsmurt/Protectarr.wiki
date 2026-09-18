@@ -41,7 +41,7 @@ Observations](Understanding-Alerts-and-Observations).
 
 ---
 
-## The four Active Detectors in v0.9.0
+## The four Active Detectors in this release
 
 | Detector | Finding it produces | On by default | Can cause removal |
 |---|---|---|---|
@@ -299,7 +299,7 @@ work yourself. Under the `media` profile: **critical**, decision **block**.
 ## What is deliberately not an Active Detector
 
 **Untyped Payload Classification** - the check that examines files with no
-recognisable extension - is a Passive Sensor in v0.9.0. It cannot produce a
+recognisable extension - is a Passive Sensor in this release. It cannot produce a
 finding and cannot cause removal, even when it confirms a file is an executable.
 
 That is not an oversight. See [Passive Sensors](Passive-Sensors) for why it
