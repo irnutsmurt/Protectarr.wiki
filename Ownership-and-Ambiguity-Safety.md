@@ -75,6 +75,20 @@ No Arr has ever been seen claiming this download.
 **What Protectarr does:** in the default `arr_tracked` mode, nothing. It is out
 of scope. This is exactly how hand-added downloads are protected.
 
+> **A download can be Untracked even when an Arr can see it.** If you add
+> something to qBittorrent by hand using a category one of your Arrs manages,
+> that Arr will list it as an "unknown download": it can see the download
+> sitting in its category but has no record of what it is for. Protectarr does
+> not count that as ownership, because an Arr that cannot name what a download
+> is for cannot blocklist it or search for a replacement either. The same
+> applies to a download whose series or movie you have since deleted from the
+> Arr.
+>
+> This is why it matters: if Protectarr handed such a download to the Arr, the
+> Arr would delete the data and then do none of the rest. Nothing blocklisted,
+> nothing searched for, and a remediation stuck in the Triage Queue that could
+> never be resolved. Since v0.9.2 it does not do that.
+
 ### Owned
 
 One Arr owns it. **This is the normal state** for everything your automation

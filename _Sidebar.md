@@ -31,7 +31,7 @@
 
 ---
 
-**Protectarr v0.9.1**
+**Protectarr v0.9.2**
 
 Untyped Payload Classification is
 [observational](Passive-Sensors) in this

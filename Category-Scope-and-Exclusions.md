@@ -87,6 +87,12 @@ tags, appears in your allowlist. It does not care whether an Arr is tracking it.
 > qBittorrent** by Protectarr. There is no Arr involved to hand it back to, so
 > there is no blocklisting and no replacement search - the download is simply
 > removed. This is the only mode pair (with `either`) where that happens.
+>
+> **This includes downloads you added by hand into a category an Arr manages.**
+> The Arr can see those, but it has no record of what they are for, so
+> Protectarr does not count them as owned. In the default `arr_tracked` mode
+> they are out of scope and nothing happens to them. In this mode, if their
+> category is allowlisted, they can be removed.
 
 **Use this only if** you deliberately want Protectarr policing categories that
 your Arr applications do not manage, and you have thought about the consequence

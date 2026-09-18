@@ -35,7 +35,7 @@ The single most useful fact. Get it from:
 curl http://localhost:8090/ping
 ```
 
-which returns `{"app":"Protectarr","status":"ok","version":"0.9.1"}`.
+which returns `{"app":"Protectarr","status":"ok","version":"0.9.2"}`.
 
 Or look at the footer of any page in the interface, or the **System** page.
 

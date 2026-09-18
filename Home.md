@@ -8,7 +8,7 @@ This page explains what it does, what it deliberately does not do, and the
 safety rules it follows. Read it before you install anything. Everything else in
 this wiki assumes you have read this page.
 
-**This documentation describes Protectarr v0.9.1.**
+**This documentation describes Protectarr v0.9.2.**
 
 ---
 
