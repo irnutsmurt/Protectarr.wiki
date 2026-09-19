@@ -117,12 +117,19 @@ the [home page](Home) doing its job:
   Applications page. They show as **Blocked** rather than being removed. See
   [Ownership and Ambiguity Safety](Ownership-and-Ambiguity-Safety#owned).
 
-> **One gap worth knowing about.** A download that has only just appeared, that
-> no Arr has ever been seen claiming, is not covered by either rule, because
-> there is no ownership record to consult yet. An Arr publishes a grabbed
-> release to its queue a few seconds after handing it to qBittorrent, and a
-> scan landing inside that window sees a download nobody claims. If this
-> matters to you, the default `arr_tracked` mode is not affected.
+- **If the download has only just appeared**, Protectarr will not remove it
+  until it has asked every configured Arr about it. An Arr publishes a release
+  it grabbed to its own queue roughly five seconds after handing it to
+  qBittorrent, so a scan landing in that gap sees a download nobody appears to
+  claim. Protectarr now asks each application to re-read its download client,
+  waits for them all to finish, and checks their queues and grab histories for
+  that exact torrent before it does anything. If any application is
+  unreachable, or any check fails, the download is left alone.
+
+> **This makes removals slightly slower and considerably safer.** A download in
+> an allowlisted category that genuinely no application knows about is still
+> removed, on the same scan; it just happens after the check rather than
+> before it.
 
 ---
 

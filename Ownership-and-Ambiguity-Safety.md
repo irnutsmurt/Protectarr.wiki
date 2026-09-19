@@ -4,7 +4,7 @@ Before Protectarr does anything destructive, it works out **which Arr
 application owns the download**. If it cannot establish that confidently, it
 does nothing.
 
-This page explains what ownership means, what the four states are, and why
+This page explains what ownership means, what the five states are, and why
 "Protectarr saw the problem and did nothing" is very often this system working
 correctly.
 
@@ -62,9 +62,40 @@ So ownership is **durable**:
 
 ---
 
-## The four states
+## The five states
 
 You can see these on the **Active Downloads** page in the **Ownership** column.
+
+### Provisional
+
+Protectarr has seen this download but has not established who owns it yet.
+**Every download starts here.**
+
+**What it usually is:** something that has only just appeared. An Arr publishes
+a release it grabbed to its own queue roughly five seconds after handing it to
+qBittorrent, so a scan landing in that gap sees a download nobody appears to
+claim. It is not unowned. It is unestablished.
+
+**What Protectarr does:** nothing destructive. Before it could remove a
+download like this directly from qBittorrent, it asks every configured Arr to
+re-read its download client, waits for each to finish, and then checks both
+their queues and their grab histories for that exact torrent. Only if every
+application answered, every refresh completed, and none of them knows anything
+about it can the download be removed.
+
+If any part of that fails - an application is down, a refresh does not finish,
+a queue cannot be read - the download stays where it is.
+
+> **Protectarr never concludes that a download was "never owned".** The most it
+> will say is that after checking with every application, no current ownership
+> could be established. Those are different claims, and only the second one is
+> something an API can actually show.
+
+**If an Arr's history says it grabbed the release**, Protectarr remembers that
+and will not remove the download directly from then on, even if the application
+later forgets about it. Deleting a series or movie erases its history while the
+torrent carries on downloading, so a later check finding nothing does not undo
+what was already seen.
 
 ### Untracked
 
@@ -75,7 +106,7 @@ No Arr has ever been seen claiming this download.
 **What Protectarr does:** in the default `arr_tracked` mode, nothing. It is out
 of scope. This is exactly how hand-added downloads are protected.
 
-> **A download can be Untracked even when an Arr can see it.** If you add
+> **A download can be Provisional or Untracked even when an Arr can see it.** If you add
 > something to qBittorrent by hand using a category one of your Arrs manages,
 > that Arr will list it as an "unknown download": it can see the download
 > sitting in its category but has no record of what it is for. Protectarr does
@@ -87,7 +118,7 @@ of scope. This is exactly how hand-added downloads are protected.
 > This is why it matters: if Protectarr handed such a download to the Arr, the
 > Arr would delete the data and then do none of the rest. Nothing blocklisted,
 > nothing searched for, and a remediation stuck in the Triage Queue that could
-> never be resolved. Since v0.9.2 it does not do that.
+> never be resolved. Since v0.9.3 it does not do that.
 
 ### Owned
 
@@ -180,7 +211,7 @@ the same release.
 
 ## What "ownership unknown" means
 
-Separately from the four states, a whole pass can have **unknown** ownership for
+Separately from the five states, a whole pass can have **unknown** ownership for
 some downloads: an Arr's queue could not be read at all.
 
 > **Absence from a queue we never managed to fetch is not evidence that nothing
@@ -262,7 +293,7 @@ evidence to name a single owner, and the honest answer is the one you are given.
 
 Two columns work together:
 
-**Ownership** - one of the four states above, plus the evidence behind it.
+**Ownership** - one of the five states above, plus the evidence behind it.
 
 **Protectarr** - what your safety mode says about this download, independently
 of ownership:

@@ -61,7 +61,7 @@ about. Your configuration will not have changed. Its effect will have.
 Edit `docker-compose.yml` and change the tag:
 
 ```yaml
-    image: ghcr.io/irnutsmurt/protectarr:0.9.2
+    image: ghcr.io/irnutsmurt/protectarr:0.9.3
 ```
 
 Then, from the directory containing that file:
@@ -90,7 +90,7 @@ survives.
 ### docker run
 
 ```bash
-docker pull ghcr.io/irnutsmurt/protectarr:0.9.2
+docker pull ghcr.io/irnutsmurt/protectarr:0.9.3
 docker stop protectarr
 docker rm protectarr
 docker run -d \
@@ -99,7 +99,7 @@ docker run -d \
   -p 8090:8090 \
   -v /srv/protectarr/config:/config \
   -e TZ=America/Los_Angeles \
-  ghcr.io/irnutsmurt/protectarr:0.9.2
+  ghcr.io/irnutsmurt/protectarr:0.9.3
 ```
 
 `docker rm` removes the **container**, not your data. The `-v` volume is a host
